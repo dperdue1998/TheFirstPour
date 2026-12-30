@@ -1,0 +1,27 @@
+# Secrets and provider state
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+.netlify/
+.supabase/
+supabase/.temp/
+.openai/
+
+# Private data and local exports
+private/
+drafts/
+backups/
+exports/
+*.dump
+*.sqlite
+*.sqlite3
+*.db
+
+# Dependencies and local artifacts
+node_modules/
+__pycache__/
+*.pyc
+.venv/
+.DS_Store
