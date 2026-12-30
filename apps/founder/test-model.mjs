@@ -1,0 +1,5 @@
+import assert from 'node:assert/strict';import {initialState,transition} from './dist/model.mjs';
+let e=initialState().editions[0];assert.throws(()=>transition(e,'publish'));assert.throws(()=>transition(e,'approve'));
+e=transition(e,'review');e=transition(e,'approve');e=transition(e,'publish');assert.equal(e.releases.length,1);assert.throws(()=>transition(e,'publish'));
+const old=structuredClone(e.releases[0]);e=transition(e,'save',{title:'Correction',intro:e.intro,sections:e.sections,closing:e.closing});assert.equal(e.stage,'draft');assert.throws(()=>transition(e,'publish'));e=transition(e,'review');e=transition(e,'approve');assert.throws(()=>transition(e,'publish'));e=transition(e,'publish',{note:'Fix sample title'});assert.equal(e.releases.length,2);assert.deepEqual(e.releases[0],old);
+e=transition(e,'save',{title:'Another',intro:'',sections:e.sections,closing:''});e=transition(e,'review');e=transition(e,'reject');assert.equal(e.stage,'draft');console.log('PASS: review gates, exact revision, duplicate release, immutable archive, correction note, return for editing');

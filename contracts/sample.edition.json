@@ -1,0 +1,48 @@
+{
+  "schema_version": "1.0",
+  "issue_date": "2026-12-29",
+  "timezone": "America/New_York",
+  "title": "The First Pour \u2014 TEST ONLY",
+  "tagline": "Tech worth waking up to.",
+  "author": "Daequan Perdue",
+  "intro": "Synthetic staging fixture. Not a researched or published issue.",
+  "sections": [
+    {
+      "id": "wakeup",
+      "heading": "The Wake-Up",
+      "stories": [],
+      "coverage_note": "Test fixture; no research performed."
+    },
+    {
+      "id": "house",
+      "heading": "The House Blend",
+      "stories": [],
+      "coverage_note": "Test fixture; no research performed."
+    },
+    {
+      "id": "bitter",
+      "heading": "Bitter Notes",
+      "stories": [],
+      "coverage_note": "Test fixture; no research performed."
+    },
+    {
+      "id": "local",
+      "heading": "Local Roast",
+      "stories": [],
+      "coverage_note": "Test fixture; no research performed."
+    },
+    {
+      "id": "deep",
+      "heading": "Deep Brew",
+      "stories": [],
+      "coverage_note": "Test fixture; no research performed."
+    },
+    {
+      "id": "final",
+      "heading": "The Final Sip",
+      "stories": [],
+      "coverage_note": "Test fixture; no research performed."
+    }
+  ],
+  "closing": "Thank you for reading."
+}

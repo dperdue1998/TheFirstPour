@@ -1,0 +1,1107 @@
+{
+  "type": "object",
+  "additionalProperties": false,
+  "properties": {
+    "schema_version": {
+      "const": "1.0"
+    },
+    "issue_date": {
+      "type": "string",
+      "minLength": 1,
+      "format": "date"
+    },
+    "timezone": {
+      "const": "America/New_York"
+    },
+    "title": {
+      "type": "string",
+      "minLength": 1
+    },
+    "tagline": {
+      "const": "Tech worth waking up to."
+    },
+    "author": {
+      "const": "Daequan Perdue"
+    },
+    "intro": {
+      "type": "string",
+      "minLength": 1
+    },
+    "sections": {
+      "type": "array",
+      "minItems": 6,
+      "maxItems": 6,
+      "prefixItems": [
+        {
+          "type": "object",
+          "additionalProperties": false,
+          "properties": {
+            "id": {
+              "const": "wakeup"
+            },
+            "heading": {
+              "type": "string",
+              "minLength": 1
+            },
+            "stories": {
+              "type": "array",
+              "items": {
+                "type": "object",
+                "additionalProperties": false,
+                "properties": {
+                  "story_id": {
+                    "type": "string",
+                    "minLength": 1,
+                    "pattern": "^[a-z0-9-]+$"
+                  },
+                  "category": {
+                    "enum": [
+                      "enterprise_it",
+                      "cybersecurity",
+                      "ai",
+                      "apple_jamf",
+                      "microsoft_intune",
+                      "hardware",
+                      "georgia",
+                      "physical_security",
+                      "emerging_research"
+                    ]
+                  },
+                  "headline": {
+                    "type": "string",
+                    "minLength": 1
+                  },
+                  "kind": {
+                    "enum": [
+                      "news",
+                      "analysis",
+                      "evergreen"
+                    ]
+                  },
+                  "verification": {
+                    "enum": [
+                      "confirmed",
+                      "developing",
+                      "vendor_claim",
+                      "research",
+                      "context",
+                      "evergreen"
+                    ]
+                  },
+                  "freshness": {
+                    "enum": [
+                      "0-24h",
+                      "24-72h",
+                      "older_context",
+                      "evergreen"
+                    ]
+                  },
+                  "event_at": {
+                    "type": [
+                      "string",
+                      "null"
+                    ],
+                    "format": "date-time"
+                  },
+                  "event_date": {
+                    "type": [
+                      "string",
+                      "null"
+                    ],
+                    "format": "date"
+                  },
+                  "summary": {
+                    "type": "string",
+                    "minLength": 1
+                  },
+                  "why_it_matters": {
+                    "type": "string",
+                    "minLength": 1
+                  },
+                  "what_to_watch": {
+                    "type": "string",
+                    "minLength": 1
+                  },
+                  "citations": {
+                    "type": "array",
+                    "items": {
+                      "type": "object",
+                      "additionalProperties": false,
+                      "properties": {
+                        "publisher": {
+                          "type": "string",
+                          "minLength": 1
+                        },
+                        "title": {
+                          "type": "string",
+                          "minLength": 1
+                        },
+                        "url": {
+                          "type": "string",
+                          "minLength": 1,
+                          "format": "uri",
+                          "pattern": "^https://"
+                        },
+                        "published_at": {
+                          "type": [
+                            "string",
+                            "null"
+                          ],
+                          "format": "date-time"
+                        },
+                        "published_date": {
+                          "type": "string",
+                          "format": "date"
+                        },
+                        "accessed_at": {
+                          "type": "string",
+                          "minLength": 1,
+                          "format": "date-time"
+                        }
+                      },
+                      "required": [
+                        "publisher",
+                        "title",
+                        "url",
+                        "accessed_at"
+                      ]
+                    },
+                    "minItems": 1
+                  }
+                },
+                "required": [
+                  "story_id",
+                  "category",
+                  "headline",
+                  "kind",
+                  "verification",
+                  "freshness",
+                  "summary",
+                  "why_it_matters",
+                  "citations"
+                ]
+              }
+            },
+            "coverage_note": {
+              "type": "string",
+              "minLength": 1
+            }
+          },
+          "required": [
+            "id",
+            "heading",
+            "stories"
+          ],
+          "anyOf": [
+            {
+              "properties": {
+                "stories": {
+                  "minItems": 1
+                }
+              }
+            },
+            {
+              "required": [
+                "coverage_note"
+              ]
+            }
+          ]
+        },
+        {
+          "type": "object",
+          "additionalProperties": false,
+          "properties": {
+            "id": {
+              "const": "house"
+            },
+            "heading": {
+              "type": "string",
+              "minLength": 1
+            },
+            "stories": {
+              "type": "array",
+              "items": {
+                "type": "object",
+                "additionalProperties": false,
+                "properties": {
+                  "story_id": {
+                    "type": "string",
+                    "minLength": 1,
+                    "pattern": "^[a-z0-9-]+$"
+                  },
+                  "category": {
+                    "enum": [
+                      "enterprise_it",
+                      "cybersecurity",
+                      "ai",
+                      "apple_jamf",
+                      "microsoft_intune",
+                      "hardware",
+                      "georgia",
+                      "physical_security",
+                      "emerging_research"
+                    ]
+                  },
+                  "headline": {
+                    "type": "string",
+                    "minLength": 1
+                  },
+                  "kind": {
+                    "enum": [
+                      "news",
+                      "analysis",
+                      "evergreen"
+                    ]
+                  },
+                  "verification": {
+                    "enum": [
+                      "confirmed",
+                      "developing",
+                      "vendor_claim",
+                      "research",
+                      "context",
+                      "evergreen"
+                    ]
+                  },
+                  "freshness": {
+                    "enum": [
+                      "0-24h",
+                      "24-72h",
+                      "older_context",
+                      "evergreen"
+                    ]
+                  },
+                  "event_at": {
+                    "type": [
+                      "string",
+                      "null"
+                    ],
+                    "format": "date-time"
+                  },
+                  "event_date": {
+                    "type": [
+                      "string",
+                      "null"
+                    ],
+                    "format": "date"
+                  },
+                  "summary": {
+                    "type": "string",
+                    "minLength": 1
+                  },
+                  "why_it_matters": {
+                    "type": "string",
+                    "minLength": 1
+                  },
+                  "what_to_watch": {
+                    "type": "string",
+                    "minLength": 1
+                  },
+                  "citations": {
+                    "type": "array",
+                    "items": {
+                      "type": "object",
+                      "additionalProperties": false,
+                      "properties": {
+                        "publisher": {
+                          "type": "string",
+                          "minLength": 1
+                        },
+                        "title": {
+                          "type": "string",
+                          "minLength": 1
+                        },
+                        "url": {
+                          "type": "string",
+                          "minLength": 1,
+                          "format": "uri",
+                          "pattern": "^https://"
+                        },
+                        "published_at": {
+                          "type": [
+                            "string",
+                            "null"
+                          ],
+                          "format": "date-time"
+                        },
+                        "published_date": {
+                          "type": "string",
+                          "format": "date"
+                        },
+                        "accessed_at": {
+                          "type": "string",
+                          "minLength": 1,
+                          "format": "date-time"
+                        }
+                      },
+                      "required": [
+                        "publisher",
+                        "title",
+                        "url",
+                        "accessed_at"
+                      ]
+                    },
+                    "minItems": 1
+                  }
+                },
+                "required": [
+                  "story_id",
+                  "category",
+                  "headline",
+                  "kind",
+                  "verification",
+                  "freshness",
+                  "summary",
+                  "why_it_matters",
+                  "citations"
+                ]
+              }
+            },
+            "coverage_note": {
+              "type": "string",
+              "minLength": 1
+            }
+          },
+          "required": [
+            "id",
+            "heading",
+            "stories"
+          ],
+          "anyOf": [
+            {
+              "properties": {
+                "stories": {
+                  "minItems": 1
+                }
+              }
+            },
+            {
+              "required": [
+                "coverage_note"
+              ]
+            }
+          ]
+        },
+        {
+          "type": "object",
+          "additionalProperties": false,
+          "properties": {
+            "id": {
+              "const": "bitter"
+            },
+            "heading": {
+              "type": "string",
+              "minLength": 1
+            },
+            "stories": {
+              "type": "array",
+              "items": {
+                "type": "object",
+                "additionalProperties": false,
+                "properties": {
+                  "story_id": {
+                    "type": "string",
+                    "minLength": 1,
+                    "pattern": "^[a-z0-9-]+$"
+                  },
+                  "category": {
+                    "enum": [
+                      "enterprise_it",
+                      "cybersecurity",
+                      "ai",
+                      "apple_jamf",
+                      "microsoft_intune",
+                      "hardware",
+                      "georgia",
+                      "physical_security",
+                      "emerging_research"
+                    ]
+                  },
+                  "headline": {
+                    "type": "string",
+                    "minLength": 1
+                  },
+                  "kind": {
+                    "enum": [
+                      "news",
+                      "analysis",
+                      "evergreen"
+                    ]
+                  },
+                  "verification": {
+                    "enum": [
+                      "confirmed",
+                      "developing",
+                      "vendor_claim",
+                      "research",
+                      "context",
+                      "evergreen"
+                    ]
+                  },
+                  "freshness": {
+                    "enum": [
+                      "0-24h",
+                      "24-72h",
+                      "older_context",
+                      "evergreen"
+                    ]
+                  },
+                  "event_at": {
+                    "type": [
+                      "string",
+                      "null"
+                    ],
+                    "format": "date-time"
+                  },
+                  "event_date": {
+                    "type": [
+                      "string",
+                      "null"
+                    ],
+                    "format": "date"
+                  },
+                  "summary": {
+                    "type": "string",
+                    "minLength": 1
+                  },
+                  "why_it_matters": {
+                    "type": "string",
+                    "minLength": 1
+                  },
+                  "what_to_watch": {
+                    "type": "string",
+                    "minLength": 1
+                  },
+                  "citations": {
+                    "type": "array",
+                    "items": {
+                      "type": "object",
+                      "additionalProperties": false,
+                      "properties": {
+                        "publisher": {
+                          "type": "string",
+                          "minLength": 1
+                        },
+                        "title": {
+                          "type": "string",
+                          "minLength": 1
+                        },
+                        "url": {
+                          "type": "string",
+                          "minLength": 1,
+                          "format": "uri",
+                          "pattern": "^https://"
+                        },
+                        "published_at": {
+                          "type": [
+                            "string",
+                            "null"
+                          ],
+                          "format": "date-time"
+                        },
+                        "published_date": {
+                          "type": "string",
+                          "format": "date"
+                        },
+                        "accessed_at": {
+                          "type": "string",
+                          "minLength": 1,
+                          "format": "date-time"
+                        }
+                      },
+                      "required": [
+                        "publisher",
+                        "title",
+                        "url",
+                        "accessed_at"
+                      ]
+                    },
+                    "minItems": 1
+                  }
+                },
+                "required": [
+                  "story_id",
+                  "category",
+                  "headline",
+                  "kind",
+                  "verification",
+                  "freshness",
+                  "summary",
+                  "why_it_matters",
+                  "citations"
+                ]
+              }
+            },
+            "coverage_note": {
+              "type": "string",
+              "minLength": 1
+            }
+          },
+          "required": [
+            "id",
+            "heading",
+            "stories"
+          ],
+          "anyOf": [
+            {
+              "properties": {
+                "stories": {
+                  "minItems": 1
+                }
+              }
+            },
+            {
+              "required": [
+                "coverage_note"
+              ]
+            }
+          ]
+        },
+        {
+          "type": "object",
+          "additionalProperties": false,
+          "properties": {
+            "id": {
+              "const": "local"
+            },
+            "heading": {
+              "type": "string",
+              "minLength": 1
+            },
+            "stories": {
+              "type": "array",
+              "items": {
+                "type": "object",
+                "additionalProperties": false,
+                "properties": {
+                  "story_id": {
+                    "type": "string",
+                    "minLength": 1,
+                    "pattern": "^[a-z0-9-]+$"
+                  },
+                  "category": {
+                    "enum": [
+                      "enterprise_it",
+                      "cybersecurity",
+                      "ai",
+                      "apple_jamf",
+                      "microsoft_intune",
+                      "hardware",
+                      "georgia",
+                      "physical_security",
+                      "emerging_research"
+                    ]
+                  },
+                  "headline": {
+                    "type": "string",
+                    "minLength": 1
+                  },
+                  "kind": {
+                    "enum": [
+                      "news",
+                      "analysis",
+                      "evergreen"
+                    ]
+                  },
+                  "verification": {
+                    "enum": [
+                      "confirmed",
+                      "developing",
+                      "vendor_claim",
+                      "research",
+                      "context",
+                      "evergreen"
+                    ]
+                  },
+                  "freshness": {
+                    "enum": [
+                      "0-24h",
+                      "24-72h",
+                      "older_context",
+                      "evergreen"
+                    ]
+                  },
+                  "event_at": {
+                    "type": [
+                      "string",
+                      "null"
+                    ],
+                    "format": "date-time"
+                  },
+                  "event_date": {
+                    "type": [
+                      "string",
+                      "null"
+                    ],
+                    "format": "date"
+                  },
+                  "summary": {
+                    "type": "string",
+                    "minLength": 1
+                  },
+                  "why_it_matters": {
+                    "type": "string",
+                    "minLength": 1
+                  },
+                  "what_to_watch": {
+                    "type": "string",
+                    "minLength": 1
+                  },
+                  "citations": {
+                    "type": "array",
+                    "items": {
+                      "type": "object",
+                      "additionalProperties": false,
+                      "properties": {
+                        "publisher": {
+                          "type": "string",
+                          "minLength": 1
+                        },
+                        "title": {
+                          "type": "string",
+                          "minLength": 1
+                        },
+                        "url": {
+                          "type": "string",
+                          "minLength": 1,
+                          "format": "uri",
+                          "pattern": "^https://"
+                        },
+                        "published_at": {
+                          "type": [
+                            "string",
+                            "null"
+                          ],
+                          "format": "date-time"
+                        },
+                        "published_date": {
+                          "type": "string",
+                          "format": "date"
+                        },
+                        "accessed_at": {
+                          "type": "string",
+                          "minLength": 1,
+                          "format": "date-time"
+                        }
+                      },
+                      "required": [
+                        "publisher",
+                        "title",
+                        "url",
+                        "accessed_at"
+                      ]
+                    },
+                    "minItems": 1
+                  }
+                },
+                "required": [
+                  "story_id",
+                  "category",
+                  "headline",
+                  "kind",
+                  "verification",
+                  "freshness",
+                  "summary",
+                  "why_it_matters",
+                  "citations"
+                ]
+              }
+            },
+            "coverage_note": {
+              "type": "string",
+              "minLength": 1
+            }
+          },
+          "required": [
+            "id",
+            "heading",
+            "stories"
+          ],
+          "anyOf": [
+            {
+              "properties": {
+                "stories": {
+                  "minItems": 1
+                }
+              }
+            },
+            {
+              "required": [
+                "coverage_note"
+              ]
+            }
+          ]
+        },
+        {
+          "type": "object",
+          "additionalProperties": false,
+          "properties": {
+            "id": {
+              "const": "deep"
+            },
+            "heading": {
+              "type": "string",
+              "minLength": 1
+            },
+            "stories": {
+              "type": "array",
+              "items": {
+                "type": "object",
+                "additionalProperties": false,
+                "properties": {
+                  "story_id": {
+                    "type": "string",
+                    "minLength": 1,
+                    "pattern": "^[a-z0-9-]+$"
+                  },
+                  "category": {
+                    "enum": [
+                      "enterprise_it",
+                      "cybersecurity",
+                      "ai",
+                      "apple_jamf",
+                      "microsoft_intune",
+                      "hardware",
+                      "georgia",
+                      "physical_security",
+                      "emerging_research"
+                    ]
+                  },
+                  "headline": {
+                    "type": "string",
+                    "minLength": 1
+                  },
+                  "kind": {
+                    "enum": [
+                      "news",
+                      "analysis",
+                      "evergreen"
+                    ]
+                  },
+                  "verification": {
+                    "enum": [
+                      "confirmed",
+                      "developing",
+                      "vendor_claim",
+                      "research",
+                      "context",
+                      "evergreen"
+                    ]
+                  },
+                  "freshness": {
+                    "enum": [
+                      "0-24h",
+                      "24-72h",
+                      "older_context",
+                      "evergreen"
+                    ]
+                  },
+                  "event_at": {
+                    "type": [
+                      "string",
+                      "null"
+                    ],
+                    "format": "date-time"
+                  },
+                  "event_date": {
+                    "type": [
+                      "string",
+                      "null"
+                    ],
+                    "format": "date"
+                  },
+                  "summary": {
+                    "type": "string",
+                    "minLength": 1
+                  },
+                  "why_it_matters": {
+                    "type": "string",
+                    "minLength": 1
+                  },
+                  "what_to_watch": {
+                    "type": "string",
+                    "minLength": 1
+                  },
+                  "citations": {
+                    "type": "array",
+                    "items": {
+                      "type": "object",
+                      "additionalProperties": false,
+                      "properties": {
+                        "publisher": {
+                          "type": "string",
+                          "minLength": 1
+                        },
+                        "title": {
+                          "type": "string",
+                          "minLength": 1
+                        },
+                        "url": {
+                          "type": "string",
+                          "minLength": 1,
+                          "format": "uri",
+                          "pattern": "^https://"
+                        },
+                        "published_at": {
+                          "type": [
+                            "string",
+                            "null"
+                          ],
+                          "format": "date-time"
+                        },
+                        "published_date": {
+                          "type": "string",
+                          "format": "date"
+                        },
+                        "accessed_at": {
+                          "type": "string",
+                          "minLength": 1,
+                          "format": "date-time"
+                        }
+                      },
+                      "required": [
+                        "publisher",
+                        "title",
+                        "url",
+                        "accessed_at"
+                      ]
+                    },
+                    "minItems": 1
+                  }
+                },
+                "required": [
+                  "story_id",
+                  "category",
+                  "headline",
+                  "kind",
+                  "verification",
+                  "freshness",
+                  "summary",
+                  "why_it_matters",
+                  "citations"
+                ]
+              }
+            },
+            "coverage_note": {
+              "type": "string",
+              "minLength": 1
+            }
+          },
+          "required": [
+            "id",
+            "heading",
+            "stories"
+          ],
+          "anyOf": [
+            {
+              "properties": {
+                "stories": {
+                  "minItems": 1
+                }
+              }
+            },
+            {
+              "required": [
+                "coverage_note"
+              ]
+            }
+          ]
+        },
+        {
+          "type": "object",
+          "additionalProperties": false,
+          "properties": {
+            "id": {
+              "const": "final"
+            },
+            "heading": {
+              "type": "string",
+              "minLength": 1
+            },
+            "stories": {
+              "type": "array",
+              "items": {
+                "type": "object",
+                "additionalProperties": false,
+                "properties": {
+                  "story_id": {
+                    "type": "string",
+                    "minLength": 1,
+                    "pattern": "^[a-z0-9-]+$"
+                  },
+                  "category": {
+                    "enum": [
+                      "enterprise_it",
+                      "cybersecurity",
+                      "ai",
+                      "apple_jamf",
+                      "microsoft_intune",
+                      "hardware",
+                      "georgia",
+                      "physical_security",
+                      "emerging_research"
+                    ]
+                  },
+                  "headline": {
+                    "type": "string",
+                    "minLength": 1
+                  },
+                  "kind": {
+                    "enum": [
+                      "news",
+                      "analysis",
+                      "evergreen"
+                    ]
+                  },
+                  "verification": {
+                    "enum": [
+                      "confirmed",
+                      "developing",
+                      "vendor_claim",
+                      "research",
+                      "context",
+                      "evergreen"
+                    ]
+                  },
+                  "freshness": {
+                    "enum": [
+                      "0-24h",
+                      "24-72h",
+                      "older_context",
+                      "evergreen"
+                    ]
+                  },
+                  "event_at": {
+                    "type": [
+                      "string",
+                      "null"
+                    ],
+                    "format": "date-time"
+                  },
+                  "event_date": {
+                    "type": [
+                      "string",
+                      "null"
+                    ],
+                    "format": "date"
+                  },
+                  "summary": {
+                    "type": "string",
+                    "minLength": 1
+                  },
+                  "why_it_matters": {
+                    "type": "string",
+                    "minLength": 1
+                  },
+                  "what_to_watch": {
+                    "type": "string",
+                    "minLength": 1
+                  },
+                  "citations": {
+                    "type": "array",
+                    "items": {
+                      "type": "object",
+                      "additionalProperties": false,
+                      "properties": {
+                        "publisher": {
+                          "type": "string",
+                          "minLength": 1
+                        },
+                        "title": {
+                          "type": "string",
+                          "minLength": 1
+                        },
+                        "url": {
+                          "type": "string",
+                          "minLength": 1,
+                          "format": "uri",
+                          "pattern": "^https://"
+                        },
+                        "published_at": {
+                          "type": [
+                            "string",
+                            "null"
+                          ],
+                          "format": "date-time"
+                        },
+                        "published_date": {
+                          "type": "string",
+                          "format": "date"
+                        },
+                        "accessed_at": {
+                          "type": "string",
+                          "minLength": 1,
+                          "format": "date-time"
+                        }
+                      },
+                      "required": [
+                        "publisher",
+                        "title",
+                        "url",
+                        "accessed_at"
+                      ]
+                    },
+                    "minItems": 1
+                  }
+                },
+                "required": [
+                  "story_id",
+                  "category",
+                  "headline",
+                  "kind",
+                  "verification",
+                  "freshness",
+                  "summary",
+                  "why_it_matters",
+                  "citations"
+                ]
+              }
+            },
+            "coverage_note": {
+              "type": "string",
+              "minLength": 1
+            }
+          },
+          "required": [
+            "id",
+            "heading",
+            "stories"
+          ],
+          "anyOf": [
+            {
+              "properties": {
+                "stories": {
+                  "minItems": 1
+                }
+              }
+            },
+            {
+              "required": [
+                "coverage_note"
+              ]
+            }
+          ]
+        }
+      ],
+      "items": false
+    },
+    "closing": {
+      "type": "string",
+      "minLength": 1
+    }
+  },
+  "required": [
+    "schema_version",
+    "issue_date",
+    "timezone",
+    "title",
+    "tagline",
+    "author",
+    "intro",
+    "sections",
+    "closing"
+  ],
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "urn:first-pour:edition:1.0",
+  "title": "First Pour public edition content"
+}
